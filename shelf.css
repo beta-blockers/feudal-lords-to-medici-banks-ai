@@ -1,0 +1,161 @@
+* { box-sizing: border-box }
+:root {
+  --paper: #f5f1e7;
+  --ink: #271f19;
+  --print: #423329;
+  --red: #833122;
+  --hair: #ccbeab;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, sans-serif;
+  --gap: clamp(24px, 5.85vw, 72px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.45 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+body { width: min(1120px, 90%); margin: clamp(22px, 3vw, 45px) auto 48px }
+h1,h2,h3,h4,p,blockquote { margin: 0 }
+h1,h2,h3,h4 { font-family: var(--serif); font-weight: normal; text-wrap: balance }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
+a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+header { border-top: 1px solid #433830 }
+.eyebrow,.title,.read,.edition {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.eyebrow,.edition {
+  font: 630 11.5px/1.45 var(--sans);
+  letter-spacing: .12em;
+  color: var(--red);
+  text-transform: uppercase;
+}
+.eyebrow { margin-top: 11px }
+.eyebrow span:last-child,.edition span { color: #624e3d; letter-spacing: .05em; font-weight: 520 }
+.title { align-items: flex-end; margin: clamp(24px, 3vw, 42px) 0 clamp(28px, 3vw, 42px) }
+h1 { font-size: clamp(52px, 8.85vw, 112px); letter-spacing: -.064em; line-height: .96 }
+h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline: .04em }
+.substack {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #682b1c;
+  text-decoration: none;
+  color: #fffcf2;
+  font: 540 14px/1.4 var(--sans);
+  border-radius: 4px;
+  margin-bottom: .3em;
+  white-space: nowrap;
+}
+.substack svg:last-child { margin-left: 7px }
+.substack:hover { background:#853421 }
+
+/* The essay follows the source README in reading order. */
+.essay { color: var(--print); font: clamp(17px,1.52vw,19px)/1.53 var(--serif) }
+.essay > section { border-top: 1px solid var(--hair); padding: clamp(24px, 3vw, 36px) 0 clamp(29px, 3.4vw, 43px) }
+.essay .lead { border-top-color: #9e8d77 }
+.essay p { text-wrap: pretty }
+.essay p + p { margin-top: .9em }
+.essay strong { color: #31231b }
+.essay h2,.essay h3,.essay h4 { line-height: 1.12; color: var(--ink); letter-spacing: -.032em }
+.essay h2 { font-size: clamp(32px,3.8vw,48px); margin-bottom: 23px }
+.essay h3 { font-size: clamp(28px,3.05vw,38px); margin-bottom: 22px }
+.essay h4 { font-size: clamp(23px,2.25vw,28px); margin-bottom: 19px; color: var(--red) }
+.opening,.parallel { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gap) }
+.opening { grid-template-columns: 1.21fr 1fr; align-items: center }
+blockquote { border-left: 2px solid var(--red); padding-left: 1em; font: clamp(22px,2.04vw,26px)/1.31 var(--serif); letter-spacing: -.016em }
+blockquote strong { font-weight: 400 }
+.essay blockquote strong { color: var(--red) }
+.columns { columns: 2; column-gap: var(--gap) }
+.columns p { widows: 3; orphans: 3 }
+table { border-collapse: collapse; width: 100%; margin-top: 1.6em; line-height: 1.4; font-size: .93em }
+td,th { text-align: left; vertical-align: top; padding: 16px 3.3% 16px 0 }
+td:last-child,th:last-child { padding-right: 0 }
+th { padding-top: 0; padding-bottom: 12px; color: var(--red); font: 600 12px/1.45 var(--sans); letter-spacing: .035em }
+td { border-top: 1px solid var(--hair) }
+th:first-child { width: 22.5% }
+th:nth-child(2) { width: 35% }
+td:first-child em { display: block; color: #785844; margin-top: .3em }
+tbody tr:last-child td { padding-bottom: 0 }
+.rationale { margin: 0 0 1.85em; max-width: 90ch }
+ul { padding-left: 1.12em; margin: 1em 0 0 }
+li + li { margin-top: .8em }
+li::marker { color: var(--red) }
+.essay .contributing { display: grid; grid-template-columns: 1fr minmax(180px,23%); gap: 0 var(--gap) }
+.contributing h3 { grid-column: 1/-1 }
+.signature { align-self: end; padding-bottom: .24em; font-style: italic }
+.essay .signature p + p { margin: .2em 0 0; font: 14px/1.5 var(--sans); color: var(--red) }
+
+/* Album covers, dates and reading links */
+#volumes {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  border-block: 1px solid #897a66;
+  padding-block: clamp(28px,4.5vw,56px) 21px;
+  gap: clamp(40px,6.6vw,82px) var(--gap);
+  scroll-margin-top: 12px;
+}
+#volumes article { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 22px }
+#volumes a { text-decoration: none }
+.cover { display: block }
+.cover img {
+  display: block; width: 100%; height: auto; aspect-ratio: 2 / 3;
+  box-shadow: 0 10px 18px -7px #36170f54, 0 1px 3px #58372844;
+  transition: transform .18s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cover:hover img { transform: translateY(-5px) }
+}
+.edition { margin: 21px 0 8px; letter-spacing: .085em }
+#volumes h2 { font: 400 clamp(23px,3.18vw,39px)/1.09 var(--serif); letter-spacing: -.04em }
+#volumes p { margin: 13px 0 22px; color: #47382c; font: clamp(16px,2.15vw,22px)/1.38 var(--serif) }
+.read { margin-top: auto; border-top: 1px solid var(--hair); padding: 5px 0 0 }
+.read a { font: 600 clamp(14px,1.35vw,16px)/1.4 var(--sans); padding-block: 10px }
+.read a:last-child { display: flex; align-items: baseline; gap: .55em; font-weight: 425; font-size: clamp(13px,1.29vw,15px) }
+.read a:last-child span:last-child { margin-left: .4em }
+#volumes a:hover { color: #97361e }
+#volumes .read a:hover { text-decoration: underline }
+
+@media (max-width: 840px) {
+  .opening,.parallel,.essay .contributing { grid-template-columns: 1fr; row-gap: 22px }
+  .contributing h3 { margin-bottom: 0 }
+  .parallel { row-gap: 34px }
+  .columns { columns: auto }
+  .title { align-items: center }
+  .substack { padding: 10px 12px; font-size: 13px; gap: 8px; margin: 0 }
+  .substack svg:last-child { margin: 0 }
+  td { font-size: 16px }
+}
+@media (max-width: 680px) {
+  .title { display: block }
+  .substack { margin: 20px 0 0; font-size: 13px }
+  h1 { font-size: 11.9vw }
+  .eyebrow { font-size: 10px; letter-spacing: .065em; gap: 5px }
+  .essay h2 { font-size: 29px }
+  .essay h3 { font-size: 26px; margin-bottom: 16px }
+  .contributing h3 { margin-bottom: 0 }
+  .essay h4 { font-size: 23px }
+  blockquote { font-size: 21px; padding-left: .8em }
+  table,tbody,tr,td { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr { border-top: 1px solid var(--hair); padding: 1.1em 0 }
+  tbody tr:last-child { padding-bottom: 0 }
+  td { border: 0; padding: 0; font-size: 17px }
+  td:first-child { font-size: 1.2em; line-height: 1.22 }
+  td:first-child em { display: inline; white-space: nowrap }
+  td::before { display: block; font: 630 11px/1.35 var(--sans); color: var(--red); letter-spacing: .05em; margin: 1.2em 0 .45em }
+  td:nth-child(2)::before { content: "What Changed in Rome & Florence" }
+  td:nth-child(3)::before { content: "The Modern AI Equivalent" }
+  .edition { letter-spacing: .04em; font-size: 11px; gap: 3px; flex-wrap: wrap }
+  #volumes h2 { font-size: 22px }
+  .read { flex-wrap: wrap; gap: 4px }
+}
+@media (max-width: 525px) {
+  #volumes { grid-template-columns: 1fr }
+  #volumes h2 { font-size: clamp(25px,7vw,32px) }
+  #volumes p { font-size: 18px; margin: 12px 0 18px }
+  .read a { font-size: 15px }
+  .read a:last-child { font-size: 14px }
+}
