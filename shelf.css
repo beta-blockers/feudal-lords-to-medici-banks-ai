@@ -13,11 +13,11 @@
   font: 16px/1.45 var(--sans);
   -webkit-text-size-adjust: 100%;
 }
-body { width: min(1120px, 90%); margin: clamp(22px, 3vw, 45px) auto 48px }
+body { width: min(1120px, 90%); margin: clamp(16px, 1.8vw, 24px) auto 48px }
 h1,h2,h3,h4,p,blockquote { margin: 0 }
 h1,h2,h3,h4 { font-family: var(--serif); font-weight: normal; text-wrap: balance }
 a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px }
-a:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+a:focus-visible,summary:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
 header { border-top: 1px solid #433830 }
 .eyebrow,.title,.read,.edition {
   display: flex;
@@ -33,8 +33,8 @@ header { border-top: 1px solid #433830 }
 }
 .eyebrow { margin-top: 11px }
 .eyebrow span:last-child,.edition span { color: #624e3d; letter-spacing: .05em; font-weight: 520 }
-.title { align-items: flex-end; margin: clamp(24px, 3vw, 42px) 0 clamp(28px, 3vw, 42px) }
-h1 { font-size: clamp(52px, 8.85vw, 112px); letter-spacing: -.064em; line-height: .96 }
+.title { align-items: flex-end; margin: clamp(16px, 1.6vw, 22px) 0 clamp(19px, 2vw, 26px) }
+h1 { font-size: clamp(52px, 7.8vw, 88px); letter-spacing: -.064em; line-height: .96 }
 h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline: .04em }
 .substack {
   display: inline-flex;
@@ -54,18 +54,36 @@ h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline
 
 /* The essay follows the source README in reading order. */
 .essay { color: var(--print); font: clamp(17px,1.52vw,19px)/1.53 var(--serif) }
-.essay > section { border-top: 1px solid var(--hair); padding: clamp(24px, 3vw, 36px) 0 clamp(29px, 3.4vw, 43px) }
-.essay .lead { border-top-color: #9e8d77 }
+.essay .lead { border-top: 1px solid #9e8d77; padding-top: clamp(15px, 1.6vw, 22px) }
+.continuation > section { border-top: 1px solid var(--hair); padding: clamp(24px, 3vw, 36px) 0 clamp(29px, 3.4vw, 43px) }
+.continuation summary {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  margin: 15px 0 20px;
+  padding: 9px 15px;
+  border: 1px solid var(--red);
+  border-radius: 4px;
+  color: var(--red);
+  font: 600 14px/1.45 var(--sans);
+  list-style: none;
+  cursor: pointer;
+}
+.continuation summary::-webkit-details-marker { display: none }
+.continuation summary:hover { background: #ede3d5 }
+.continuation:not([open]) .less, .continuation[open] .more { display: none }
+.continuation[open] summary svg { transform: rotate(180deg) }
 .essay p { text-wrap: pretty }
 .essay p + p { margin-top: .9em }
 .essay strong { color: #31231b }
 .essay h2,.essay h3,.essay h4 { line-height: 1.12; color: var(--ink); letter-spacing: -.032em }
-.essay h2 { font-size: clamp(32px,3.8vw,48px); margin-bottom: 23px }
+.essay h2 { font-size: clamp(28px,3vw,36px); margin-bottom: 14px }
 .essay h3 { font-size: clamp(28px,3.05vw,38px); margin-bottom: 22px }
 .essay h4 { font-size: clamp(23px,2.25vw,28px); margin-bottom: 19px; color: var(--red) }
 .opening,.parallel { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--gap) }
-.opening { grid-template-columns: 1.21fr 1fr; align-items: center }
-blockquote { border-left: 2px solid var(--red); padding-left: 1em; font: clamp(22px,2.04vw,26px)/1.31 var(--serif); letter-spacing: -.016em }
+.opening { grid-template-columns: 1.16fr 1fr; align-items: center; gap: clamp(22px,4vw,52px); font-size: clamp(17px,1.42vw,18px); line-height: 1.42 }
+blockquote { border-left: 2px solid var(--red); padding-left: .9em; font: clamp(19px,1.73vw,22px)/1.29 var(--serif); letter-spacing: -.016em }
 blockquote strong { font-weight: 400 }
 .essay blockquote strong { color: var(--red) }
 .columns { columns: 2; column-gap: var(--gap) }
@@ -83,17 +101,14 @@ tbody tr:last-child td { padding-bottom: 0 }
 ul { padding-left: 1.12em; margin: 1em 0 0 }
 li + li { margin-top: .8em }
 li::marker { color: var(--red) }
-.essay .contributing { display: grid; grid-template-columns: 1fr minmax(180px,23%); gap: 0 var(--gap) }
-.contributing h3 { grid-column: 1/-1 }
-.signature { align-self: end; padding-bottom: .24em; font-style: italic }
-.essay .signature p + p { margin: .2em 0 0; font: 14px/1.5 var(--sans); color: var(--red) }
+.contributing p { max-width: 90ch }
 
 /* Album covers, dates and reading links */
 #volumes {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   border-block: 1px solid #897a66;
-  padding-block: clamp(28px,4.5vw,56px) 21px;
+  padding-block: clamp(20px,2vw,28px) 21px;
   gap: clamp(40px,6.6vw,82px) var(--gap);
   scroll-margin-top: 12px;
 }
@@ -118,9 +133,25 @@ li::marker { color: var(--red) }
 #volumes a:hover { color: #97361e }
 #volumes .read a:hover { text-decoration: underline }
 
+@media (min-width: 1060px) {
+  #volumes { grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(22px,2.5vw,32px) }
+  #volumes h2 { font-size: clamp(24px,2.1vw,28px) }
+  #volumes p { font-size: 17px }
+  .edition { font-size: 11px }
+  .read a { font-size: 14px }
+  .read a:last-child { font-size: 13px }
+}
+@media (min-width: 1060px) and (max-height: 865px) {
+  body { margin-top: 15px }
+  .title { margin: 13px 0 16px }
+  h1 { font-size: 76px }
+  .essay .lead { padding-top: 14px }
+  .essay h2 { margin-bottom: 11px }
+  .continuation summary { margin: 10px 0 14px }
+  #volumes { padding-top: 18px }
+}
 @media (max-width: 840px) {
-  .opening,.parallel,.essay .contributing { grid-template-columns: 1fr; row-gap: 22px }
-  .contributing h3 { margin-bottom: 0 }
+  .parallel { grid-template-columns: 1fr }
   .parallel { row-gap: 34px }
   .columns { columns: auto }
   .title { align-items: center }
@@ -130,14 +161,15 @@ li::marker { color: var(--red) }
 }
 @media (max-width: 680px) {
   .title { display: block }
-  .substack { margin: 20px 0 0; font-size: 13px }
+  .substack { margin: 13px 0 0; font-size: 13px }
   h1 { font-size: 11.9vw }
   .eyebrow { font-size: 10px; letter-spacing: .065em; gap: 5px }
-  .essay h2 { font-size: 29px }
+  .essay h2 { font-size: 25px }
   .essay h3 { font-size: 26px; margin-bottom: 16px }
-  .contributing h3 { margin-bottom: 0 }
   .essay h4 { font-size: 23px }
-  blockquote { font-size: 21px; padding-left: .8em }
+  .opening { grid-template-columns: 1fr; gap: 12px; font-size: 16px }
+  blockquote { font-size: 18px; padding-left: .8em }
+  .continuation summary { margin: 12px 0 16px; min-height: 44px }
   table,tbody,tr,td { display: block }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   tbody tr { border-top: 1px solid var(--hair); padding: 1.1em 0 }
@@ -158,4 +190,16 @@ li::marker { color: var(--red) }
   #volumes p { font-size: 18px; margin: 12px 0 18px }
   .read a { font-size: 15px }
   .read a:last-child { font-size: 14px }
+}
+@media (max-width: 365px) {
+  body { width: 92%; margin-top: 12px }
+  .eyebrow { margin-top: 8px; font-size: 9px }
+  .title { margin: 11px 0 13px }
+  .substack { margin-top: 10px }
+  .essay .lead { padding-top: 11px }
+  .essay h2 { font-size: 22px; margin-bottom: 10px }
+  .opening { gap: 9px; line-height: 1.35 }
+  blockquote { font-size: 17px }
+  .continuation summary { margin: 9px 0 12px }
+  #volumes { padding-top: 16px }
 }
