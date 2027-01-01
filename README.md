@@ -1,4 +1,4 @@
-# History Lessons and Comic Books on how Feudal Lords got surpassed by Medici Banks - and insights on AI's potential impact on existing institutions
+# History lessons and comic books on how feudal lords got surpassed by Medici banks - and insights on AI's potential impact on existing institutions
 
 > **These history lessons and comic books show how transformative technologies such as firearms, double book accounting, rarely empower the rebels who first wield them. They first hollow out legacy gatekeepers who loose control of the source of such technologies, then scale so expensively that only imperial entities can afford to own and make use of these tech stacks.**
 
