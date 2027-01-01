@@ -69,7 +69,7 @@ h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline
 .project-links .substack:hover { background: #853421 }
 .project-links .short { display: none }
 
-/* The README uses one font for headings and one for all other text. */
+/* The README pairs italic headings with regular body text. */
 .essay {
   color: var(--print);
   font: clamp(.9375rem, .875rem + .3vw, 1.0625rem)/1.42 var(--serif);
@@ -77,8 +77,8 @@ h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline
 .essay :is(h2,h3,h4) {
   margin-bottom: clamp(10px, 1vw, 16px);
   color: var(--ink);
-  font: 600 clamp(1.125rem, .8125rem + 1.55vw, 1.5rem)/1.2 var(--sans);
-  letter-spacing: -.025em;
+  font: italic 400 clamp(1.125rem, .8125rem + 1.55vw, 1.5rem)/1.2 var(--serif);
+  letter-spacing: -.015em;
 }
 .essay :is(strong,em) {
   color: var(--red);
