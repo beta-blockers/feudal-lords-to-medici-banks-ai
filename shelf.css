@@ -85,6 +85,7 @@ h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline
   font: inherit;
 }
 .essay .lead { border-top: 1px solid #9e8d77; padding-top: clamp(15px, 1.6vw, 22px) }
+.essay .lead h2 { color: #5a5a5a }
 .continuation > section { border-top: 1px solid var(--hair); padding: clamp(24px, 3vw, 36px) 0 clamp(29px, 3.4vw, 43px) }
 .continuation summary {
   display: flex;
