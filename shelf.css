@@ -86,22 +86,40 @@ h1 i { font-size: .73em; color: #9b3925; letter-spacing: -.075em; padding-inline
 }
 .essay .lead { border-top: 1px solid #9e8d77; padding-top: clamp(15px, 1.6vw, 22px) }
 .essay .lead h2 { color: #5a5a5a }
+.essay-actions {
+  --summary-width: 8.5em;
+  --action-margin: 15px 0 20px;
+  display: grid;
+  grid-template-columns: var(--summary-width) minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+}
+.continuation { grid-area: 1 / 1 / 2 / -1 }
 .continuation > section { border-top: 1px solid var(--hair); padding: clamp(24px, 3vw, 36px) 0 clamp(29px, 3.4vw, 43px) }
-.continuation summary {
+.continuation summary,.making-of-button {
   display: flex;
-  width: fit-content;
   align-items: center;
-  gap: 10px;
-  margin: 15px 0 20px;
+  margin: var(--action-margin);
   padding: 9px 15px;
   border: 1px solid var(--red);
   border-radius: 4px;
   color: var(--red);
+}
+.continuation summary {
+  width: var(--summary-width);
+  justify-content: space-between;
+  gap: 10px;
   list-style: none;
   cursor: pointer;
 }
+.making-of-button {
+  grid-area: 1 / 2;
+  justify-self: start;
+  z-index: 1;
+  text-decoration: none;
+}
 .continuation summary::-webkit-details-marker { display: none }
-.continuation summary:hover { background: #ede3d5 }
+.continuation summary:hover,.making-of-button:hover { background: #ede3d5 }
 .continuation:not([open]) .less, .continuation[open] .more { display: none }
 .continuation[open] summary svg { transform: rotate(180deg) }
 .essay p { text-wrap: pretty }
@@ -173,7 +191,7 @@ li::marker { color: var(--red) }
   .title { margin: 13px 0 16px }
   h1 { font-size: 76px }
   .essay .lead { padding-top: 14px }
-  .continuation summary { margin: 10px 0 14px }
+  .essay-actions { --action-margin: 10px 0 14px }
   #volumes { padding-top: 18px }
 }
 @media (max-width: 1239px) {
@@ -198,7 +216,8 @@ li::marker { color: var(--red) }
   .eyebrow { font-size: 10px; letter-spacing: .065em; gap: 5px }
   .opening ul { grid-template-columns: 1fr }
   .opening blockquote { padding-left: .8em }
-  .continuation summary { margin: 12px 0 16px; min-height: 44px }
+  .essay-actions { --action-margin: 12px 0 16px }
+  .continuation summary,.making-of-button { min-height: 44px }
   table,tbody,tr,td { display: block }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   tbody tr { border-top: 1px solid var(--hair); padding: 1.1em 0 }
@@ -230,6 +249,6 @@ li::marker { color: var(--red) }
   .essay .lead h2 { margin-bottom: 7px }
   .opening blockquote { padding-left: .5em }
   .opening ul { gap: .4em; margin-top: .4em }
-  .continuation summary { margin: 6px 0 5px }
+  .essay-actions { --action-margin: 6px 0 5px }
   #volumes { padding-top: 9px }
 }

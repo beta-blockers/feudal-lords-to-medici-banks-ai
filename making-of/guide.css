@@ -1,0 +1,60 @@
+:root { --ink:#30261e; --brick:#8b331d; --rule:#c5b7a3; --paper:#f7f3eb; --fine:#605348; --sans:system-ui,sans-serif; }
+* { box-sizing:border-box }
+html { background:var(--paper); color:var(--ink); scroll-padding-top:14px }
+body { margin:0 auto; max-width:1100px; padding:clamp(15px,4vw,48px); font:clamp(17px,1.58vw,19px)/1.52 Georgia,'Times New Roman',serif }
+h1,h2 { text-wrap:balance; margin:0; line-height:1.04; letter-spacing:-.043em; font-weight:400 }
+h1 { font-size:clamp(2.45rem,6.45vw,4.7rem); padding-top:clamp(14px,2.4vw,24px); border-top:2px solid var(--ink) }
+h1 em { font-weight:400; color:var(--brick) }
+h2 { margin-top:clamp(32px,5.25vw,64px); padding-top:clamp(18px,2.8vw,30px); border-top:1px solid var(--rule); font-size:clamp(2.05rem,4vw,3rem) }
+h1+p { font-size:1.18em; max-width:68ch }
+p,li { max-width:78ch; text-wrap:pretty; margin:1em 0 }
+li { margin-block:.45em }
+a { color:var(--brick); text-decoration-thickness:1px; text-underline-offset:.18em }
+a:focus-visible,summary:focus-visible,button:focus-visible { outline:3px solid #bf7345; outline-offset:3px }
+.jump { font:550 .9rem/1.95 var(--sans); color:var(--rule); margin-bottom:0; max-width:100% }
+.jump a { display:inline-block; padding-right:4px; text-underline-offset:.3em }
+.jump+h2 { margin-top:1.25rem }
+p.volume { color:var(--brick); margin:.6em 0 1.5em; font:600 .85rem/1.45 var(--sans); letter-spacing:.035em }
+p.volume em { font-style:normal }
+p.volume+p { margin-bottom:1.35em }
+table { width:100%; border-collapse:collapse; text-align:left }
+td,th { vertical-align:top; border-block-end:1px solid var(--rule); padding:10px 12px 10px 0 }
+th { color:var(--fine); font:600 .825rem/1.45 var(--sans) }
+.compare { table-layout:fixed; margin:1.5rem 0 1.8rem }
+.compare td,.compare th { border:0; padding:0 0 .64em }
+.compare :is(th,td):first-child { padding-right:clamp(4px,1.2vw,13px) }
+.compare :is(th,td):last-child { padding-left:clamp(4px,1.2vw,13px) }
+.compare td { padding-bottom:0 }
+img { display:block; width:100%; height:auto; box-shadow:0 3px 14px #39200721 }
+a[data-zoom]:has(img) { display:block; cursor:zoom-in }
+.single { max-width:29rem; margin-inline:auto }
+a[data-zoom] img:hover { box-shadow:0 3px 18px #3920073a }
+details { margin-top:.8em; padding-inline:1.1em; background:#f0eadd; border:1px solid #d7cab6; border-radius:4px }
+details[open] { padding-bottom:.9em }
+summary { color:var(--brick); cursor:pointer; padding-block:15px; font:560 .93rem/1.38 var(--sans) }
+summary:hover { text-decoration:underline; text-underline-offset:.18em }
+blockquote { border-left:2px solid #a87a60; padding-left:1em; margin:1em 0; color:#443c33; font-size:.96em }
+blockquote ul { padding-inline-start:1.15em }
+pre { white-space:pre-wrap; padding:1.1em; color:#342b25; background:#efe8d9; border:1px solid #d3c7b5; border-radius:4px; margin-bottom:1.5rem }
+code { font:normal .88rem/1.7 ui-monospace,monospace }
+dialog { background:#211d19; color:#fff; border:0; margin:0; padding:0; width:100vw; max-width:none; height:100dvh; max-height:none }
+dialog::backdrop { background:#211d19 }
+dialog[open] { display:flex; flex-direction:column }
+html:has(dialog[open]) { overflow:hidden }
+dialog header { display:flex; flex-wrap:wrap; gap:.6rem; padding:10px max(14px,2.5vw); align-items:center }
+button { color:inherit; border:1px solid #a99a8d; font:550 .87rem/1.35 var(--sans); background:transparent; min-height:42px; padding:9px 14px; cursor:pointer; border-radius:5px }
+button:last-child { margin-left:auto }
+button:hover { background:#54493e }
+#view { overflow:auto; flex:1; padding-bottom:8px; overscroll-behavior:contain }
+#view img { box-shadow:none; width:auto; height:100%; max-width:100%; margin:auto; object-fit:contain; cursor:zoom-in }
+#view.zoom img { width:1024px; max-width:none; height:auto; cursor:zoom-out }
+@media (max-width:620px) {
+  details { padding-inline:.75em }
+  .compare th { font-size:.78rem }
+  details table:not(.compare) { font-size:.86rem }
+  details table:not(.compare) :is(td,th) { padding:7px 4px 7px 0 }
+  details code { font-size:.75rem }
+  blockquote { padding-left:.65em }
+  dialog header { gap:5px; padding-inline:8px }
+  button { font-size:.8rem; padding-inline:9px }
+}
